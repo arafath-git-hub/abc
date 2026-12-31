@@ -1,642 +1,714 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+/* ============================================
+   ANTU — NEW YEAR 2027
+   LOVE LOADED — MATCHED TO YOUR SCRIPT.JS
+============================================ */
 
-    const scene = document.getElementById("sceneContent");
-    const canvas = document.getElementById("particles");
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Great+Vibes&display=swap');
 
-    if (!scene) {
-        console.error("Scene container not found.");
-        return;
+:root {
+    --pink: #e879a5;
+    --deep-pink: #d34f83;
+    --rose: #a83e68;
+    --gold: #d6ad70;
+    --cream: #fffaf5;
+    --text: #87546b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 15% 15%, #fff9fc, transparent 35%),
+        radial-gradient(circle at 85% 85%, #ffc9dd, transparent 35%),
+        linear-gradient(135deg, #fff0f6, #ffd9e8, #f9c4d9);
+
+    background-attachment: fixed;
+}
+
+/* Background decorations */
+body::before,
+body::after {
+    content: "♡";
+    position: fixed;
+    z-index: 0;
+    color: rgba(255,255,255,.45);
+    font-size: 150px;
+    pointer-events: none;
+    animation: floating 7s ease-in-out infinite;
+}
+
+body::before {
+    top: 8%;
+    left: 4%;
+}
+
+body::after {
+    bottom: 8%;
+    right: 5%;
+    animation-delay: 2s;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-25px) rotate(8deg); }
+}
+
+/* Particle canvas */
+#particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Main scene */
+#sceneContent {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 100vh;
+    padding: 25px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================
+   STORY PAGES
+============================================ */
+
+.story-page {
+    width: min(900px, 100%);
+    min-height: 480px;
+    padding: 55px 35px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 30px;
+
+    background: rgba(255,250,252,.85);
+
+    box-shadow:
+        0 20px 65px rgba(172,75,116,.14),
+        inset 0 0 0 1px rgba(214,173,101,.2);
+
+    backdrop-filter: blur(12px);
+
+    animation: pageEnter .8s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.story-eyebrow {
+    color: #bd6385;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.story-heading {
+    font-family: 'Playfair Display', serif;
+    color: var(--rose);
+    font-size: clamp(38px, 7vw, 68px);
+    line-height: 1.2;
+    margin: 10px 0 22px;
+}
+
+.story-heading span {
+    color: #df78a1;
+}
+
+.story-description {
+    max-width: 650px;
+    color: #a56b81;
+    font-size: 16px;
+    line-height: 1.85;
+    margin: 5px auto;
+}
+
+/* Buttons */
+.story-next {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px 35px;
+    margin-top: 28px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+
+    background: linear-gradient(135deg, #cf5485, #f19abd);
+    color: white;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(201,79,128,.2);
+    transition: .35s ease;
+}
+
+.story-next:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(201,79,128,.3);
+}
+
+/* ============================================
+   LETTER PAGE
+============================================ */
+
+#sceneContent .letter-page {
+    width: min(900px, 100%);
+    min-height: 620px;
+    padding: 40px 25px 50px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    overflow: visible;
+}
+
+.letter-page .story-heading {
+    font-size: clamp(38px, 6vw, 55px);
+    margin: 5px 0 20px;
+}
+
+/* Letter stage */
+#sceneContent .letter-stage {
+    position: relative;
+    width: min(650px, 100%);
+    min-height: 520px;
+    margin: 10px auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    overflow: visible;
+}
+
+/* Envelope */
+.letter-stage .envelope {
+    position: relative;
+    flex: 0 0 auto;
+
+    width: 270px;
+    height: 180px;
+    margin: 55px auto 20px;
+
+    border-radius: 8px;
+    background: linear-gradient(145deg, #f5a8c4, #d96f9b);
+
+    box-shadow: 0 15px 35px rgba(150,55,95,.2);
+
+    cursor: pointer;
+    transition: opacity .65s ease, transform .65s ease;
+}
+
+.letter-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 135px solid transparent;
+    border-right: 135px solid transparent;
+    border-top: 105px solid #f9c0d4;
+
+    transform-origin: top center;
+    transition: transform .7s ease;
+    z-index: 3;
+}
+
+.letter-seal {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #f8df9b, #c89b4c);
+    color: #a34d70;
+    font-size: 22px;
+
+    box-shadow: 0 3px 12px rgba(80,30,50,.2);
+    z-index: 4;
+}
+
+.envelope-label {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+
+    color: #fff8fb;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-align: center;
+    z-index: 2;
+}
+
+/* Envelope opening */
+.letter-stage.opened .letter-flap {
+    transform: rotateX(180deg);
+}
+
+.letter-stage.opened .envelope {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-30px) scale(.85);
+    pointer-events: none;
+}
+
+/* Letter instruction */
+.letter-instruction {
+    margin: 12px auto 20px;
+    color: #a85c7b;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+    transition: opacity .4s ease;
+}
+
+.letter-stage.opened .letter-instruction {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Letter paper */
+.big-love-letter {
+    position: relative;
+
+    width: min(560px, 94%);
+    min-height: 440px;
+    height: auto;
+
+    margin: 15px auto;
+    padding: 30px 42px;
+
+    border: 1px solid rgba(214,173,101,.55);
+    border-radius: 12px;
+
+    background: linear-gradient(145deg, #fffdf8, #fff0f4);
+
+    box-shadow:
+        0 18px 55px rgba(132,57,88,.15),
+        inset 0 0 0 5px rgba(255,255,255,.65);
+
+    color: #86546a;
+    text-align: left;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(30px) scale(.96);
+
+    transition: opacity .8s ease, transform .8s ease,
+                visibility .8s ease;
+}
+
+.letter-stage.letter-visible .big-love-letter {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* Letter top decoration */
+.letter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid rgba(214,173,101,.4);
+
+    color: #bd7891;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* Letter content */
+.letter-content h2 {
+    font-family: 'Great Vibes', cursive;
+    color: #a83e68;
+    font-size: 38px;
+    font-weight: 400;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.letter-content p {
+    font-family: 'DM Sans', sans-serif;
+    color: #805367;
+    font-size: 13px;
+    line-height: 1.85;
+    text-align: left;
+    margin-bottom: 14px;
+}
+
+.letter-signature {
+    margin-top: 22px;
+    color: #a3426b;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.letter-bottom {
+    margin-top: 25px;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(214,173,101,.4);
+
+    color: #bd7891;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+/* Letter next button */
+.letter-stage .letter-next {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(15px);
+
+    margin: 22px auto 15px;
+    position: relative;
+    z-index: 20;
+
+    transition: all .5s ease;
+}
+
+.letter-stage.letter-visible .letter-next {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* ============================================
+   RING PROPOSAL PAGE
+   Matches your actual renderRing() HTML
+============================================ */
+
+#sceneContent .story-page:has(.ring-stage) {
+    min-height: 650px;
+}
+
+.ring-stage {
+    position: relative;
+    width: min(550px, 100%);
+    min-height: 390px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    margin: 20px auto;
+    padding: 15px;
+
+    cursor: pointer;
+}
+
+/* Box base */
+.ring-box-base {
+    position: absolute;
+    top: 105px;
+    left: 50%;
+
+    width: 190px;
+    height: 105px;
+
+    transform: translateX(-50%);
+
+    border-radius: 10px 10px 22px 22px;
+    background: linear-gradient(135deg, #c94f80, #8e315c);
+
+    box-shadow: 0 20px 35px rgba(110,30,65,.25);
+    z-index: 2;
+}
+
+/* Box lid */
+.ring-box-lid {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+
+    width: 190px;
+    height: 65px;
+
+    transform: translateX(-50%);
+    transform-origin: bottom center;
+
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f0a5c0, #c94f80);
+
+    transition: transform 1s ease;
+    z-index: 4;
+}
+
+/* Diamond ring */
+.ring {
+    position: absolute;
+    top: 110px;
+    left: 50%;
+
+    width: 75px;
+    height: 75px;
+
+    transform: translate(-50%, 30px);
+    opacity: 0;
+
+    transition: all 1s ease;
+    z-index: 5;
+}
+
+.ring-band {
+    position: absolute;
+    top: 18px;
+    left: 10px;
+
+    width: 55px;
+    height: 55px;
+
+    border: 8px solid #e6bd65;
+    border-radius: 50%;
+}
+
+.ring-stone {
+    position: absolute;
+    top: -8px;
+    left: 27px;
+
+    width: 23px;
+    height: 23px;
+
+    transform: rotate(45deg);
+
+    border: 2px solid #fff;
+    background: linear-gradient(135deg, #fff, #bceaff);
+
+    box-shadow: 0 0 20px rgba(255,255,255,.95);
+    z-index: 3;
+}
+
+/* Open box */
+.ring-stage.opened .ring-box-lid {
+    transform: translateX(-50%) rotateX(115deg) translateY(-15px);
+}
+
+.ring-stage.opened .ring {
+    opacity: 1;
+    transform: translate(-50%, -35px);
+}
+
+/* Ring instruction */
+.ring-instruction {
+    position: absolute;
+    top: 235px;
+    left: 0;
+    right: 0;
+
+    text-align: center;
+    color: #a85c7b;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    transition: opacity .5s ease;
+}
+
+/* Proposal reveal */
+.proposal-reveal {
+    position: relative;
+    width: 100%;
+
+    margin: 275px auto 20px;
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px);
+
+    transition: all .8s ease;
+}
+
+.proposal-reveal.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.proposal-reveal h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(38px, 6vw, 52px);
+    font-weight: 400;
+    color: #a83e68;
+    margin-bottom: 12px;
+}
+
+.proposal-reveal p {
+    color: #87546b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.proposal-next {
+    margin-top: 18px;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+============================================ */
+
+@media (max-width: 600px) {
+
+    #sceneContent {
+        padding: 15px 10px;
     }
 
-    let currentPage = 0;
-    let particles = [];
-    let animationFrame;
-
-    // =====================================
-    // STORY PAGES
-    // =====================================
-
-    const pages = [
-
-        {
-            type: "normal",
-            eyebrow: "A LITTLE STORY FOR YOU",
-            title: "A New Year,<br><span>A Special Story</span>",
-            description:
-                "Some stories are too beautiful to be ordinary. This one is for someone very special.",
-            button: "BEGIN OUR STORY"
-        },
-
-        {
-            type: "normal",
-            eyebrow: "TO SOMEONE SPECIAL",
-            title: "Dear <span>Antu</span>",
-            description:
-                "If I could choose one person to make my days brighter, I would choose you. Every single time.",
-            button: "CONTINUE"
-        },
-
-        {
-            type: "normal",
-            eyebrow: "A NEW CHAPTER",
-            title: "Hello, <span>2027</span>",
-            description:
-                "A new year, new memories, new dreams, and hopefully many more beautiful moments together.",
-            button: "TURN THE PAGE"
-        },
-
-        {
-            type: "letter"
-        },
-
-        {
-            type: "normal",
-            eyebrow: "ONE OF MY FAVOURITE THINGS",
-            title: "Your <span>Smile</span>",
-            description:
-                "Your smile has a way of making even an ordinary day feel extraordinary. I hope you never stop smiling.",
-            button: "NEXT"
-        },
-
-        {
-            type: "normal",
-            eyebrow: "A LITTLE WISH",
-            title: "More <span>Memories</span>",
-            description:
-                "More laughter, more conversations, more silly moments, and more memories that we will look back on someday.",
-            button: "ONE MORE THING"
-        },
-
-        {
-            type: "ring"
-        },
-
-        {
-            type: "normal",
-            eyebrow: "FROM THE BOTTOM OF MY HEART",
-            title: "Will You Be <span>Mine?</span>",
-            description:
-                "I don't need a perfect world. I just want a beautiful story, with you in it.",
-            button: "CONTINUE"
-        },
-
-        {
-            type: "final",
-            eyebrow: "HAPPY NEW YEAR, ANTU",
-            title: "To Us, <span>Always.</span>",
-            description:
-                "May this year bring us countless reasons to smile. Here's to every beautiful moment still waiting for us.",
-            button: "REPLAY OUR STORY"
-        }
-
-    ];
-
-
-    // =====================================
-    // PARTICLE BACKGROUND
-    // =====================================
-
-    const ctx = canvas ? canvas.getContext("2d") : null;
-
-    function resizeCanvas() {
-
-        if (!canvas || !ctx) return;
-
-        const dpr = window.devicePixelRatio || 1;
-
-        canvas.width = window.innerWidth * dpr;
-        canvas.height = window.innerHeight * dpr;
-
-        canvas.style.width = window.innerWidth + "px";
-        canvas.style.height = window.innerHeight + "px";
-
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
+    .story-page {
+        min-height: 450px;
+        padding: 38px 18px;
+        border-radius: 22px;
     }
 
-
-    function createParticles() {
-
-        particles = [];
-
-        for (let i = 0; i < 75; i++) {
-
-            particles.push({
-
-                x: Math.random() * window.innerWidth,
-                y: Math.random() * window.innerHeight,
-
-                size: Math.random() * 2.5 + 1,
-
-                speed: Math.random() * 0.7 + 0.2,
-
-                alpha: Math.random() * 0.6 + 0.2,
-
-                type: Math.random() > 0.5 ? "heart" : "star"
-
-            });
-
-        }
-
+    .story-eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
     }
 
-
-    function drawHeart(x, y, size, alpha) {
-
-        ctx.save();
-
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = "#e75d91";
-        ctx.font = `${size * 9}px Arial`;
-
-        ctx.fillText("♥", x, y);
-
-        ctx.restore();
-
+    .story-heading {
+        font-size: clamp(35px, 10vw, 48px);
     }
 
-
-    function animateParticles() {
-
-        if (!ctx || !canvas) return;
-
-        ctx.clearRect(
-            0,
-            0,
-            window.innerWidth,
-            window.innerHeight
-        );
-
-        particles.forEach(p => {
-
-            p.y -= p.speed;
-
-            if (p.y < -25) {
-
-                p.y = window.innerHeight + 25;
-
-                p.x = Math.random() * window.innerWidth;
-
-            }
-
-            if (p.type === "heart") {
-
-                drawHeart(
-                    p.x,
-                    p.y,
-                    p.size,
-                    p.alpha
-                );
-
-            } else {
-
-                ctx.save();
-
-                ctx.globalAlpha = p.alpha;
-                ctx.fillStyle = "#d6ad70";
-
-                ctx.shadowBlur = 12;
-                ctx.shadowColor = "#ffffff";
-
-                ctx.beginPath();
-
-                ctx.arc(
-                    p.x,
-                    p.y,
-                    p.size,
-                    0,
-                    Math.PI * 2
-                );
-
-                ctx.fill();
-
-                ctx.restore();
-
-            }
-
-        });
-
-        animationFrame = requestAnimationFrame(animateParticles);
-
+    .story-description {
+        font-size: 14px;
     }
 
-
-    window.addEventListener("resize", () => {
-
-        resizeCanvas();
-        createParticles();
-
-    });
-
-    resizeCanvas();
-    createParticles();
-    animateParticles();
-
-
-    // =====================================
-    // NORMAL STORY PAGE
-    // =====================================
-
-    function renderNormalPage(page) {
-
-        scene.innerHTML = `
-
-            <div class="story-page">
-
-                <div class="story-eyebrow">
-                    ${page.eyebrow}
-                </div>
-
-                <h1 class="story-heading">
-                    ${page.title}
-                </h1>
-
-                <p class="story-description">
-                    ${page.description}
-                </p>
-
-                <button
-                    class="story-next"
-                    data-action="next"
-                >
-                    ${page.button}
-                </button>
-
-            </div>
-
-        `;
-
+    #sceneContent .letter-page {
+        padding: 30px 10px;
     }
 
-
-    // =====================================
-    // BIG REAL LOVE LETTER
-    // =====================================
-
-    function renderLetter() {
-
-        scene.innerHTML = `
-
-            <div class="story-page letter-page">
-
-                <div class="story-eyebrow">
-                    A LETTER FROM MY HEART
-                </div>
-
-                <h1 class="story-heading">
-                    Just for <span>you</span>
-                </h1>
-
-                <div class="letter-stage" id="letterStage">
-
-                    <!-- ENVELOPE -->
-
-                    <div class="envelope" id="envelope">
-
-                        <div class="letter-flap"></div>
-
-                        <div class="letter-seal">
-                            ♡
-                        </div>
-
-                        <div class="envelope-label">
-                            FOR ANTU, WITH LOVE
-                        </div>
-
-                    </div>
-
-
-                    <!-- LARGE LETTER -->
-
-                    <div
-                        class="big-love-letter"
-                        id="bigLoveLetter"
-                    >
-
-                        <div class="letter-top">
-
-                            <span>♡</span>
-
-                            <span>
-                                31 DECEMBER 2026
-                            </span>
-
-                            <span>♡</span>
-
-                        </div>
-
-
-                        <div class="letter-content">
-
-                            <h2>My Dearest Antu,</h2>
-
-                            <p>
-                                I don't know if words will ever be enough
-                                to describe what you mean to me.
-                            </p>
-
-                            <p>
-                                Somehow, you have become one of the most
-                                beautiful parts of my life. Your smile makes
-                                ordinary days feel special, and even the
-                                smallest moments with you become memories
-                                I want to keep forever.
-                            </p>
-
-                            <p>
-                                I may not always know how to express my
-                                feelings perfectly, but I hope you never
-                                doubt how special you are to me.
-                            </p>
-
-                            <p>
-                                As we welcome a new year, I don't wish for
-                                a perfect story. I wish for a story where
-                                we keep choosing each other, keep smiling
-                                together, and create countless beautiful
-                                memories.
-                            </p>
-
-                            <p>
-                                Thank you for being you.
-                            </p>
-
-                            <div class="letter-signature">
-
-                                <strong>With all my love,</strong><br>
-
-                                <strong>Yours, always. ♡</strong>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="letter-bottom">
-                            FOREVER IN MY HEART
-                        </div>
-
-                    </div>
-
-
-                    <!-- INSTRUCTION -->
-
-                    <div
-                        class="letter-instruction"
-                        id="letterInstruction"
-                    >
-                        CLICK THE ENVELOPE TO OPEN YOUR LETTER
-                    </div>
-
-
-                    <!-- NEXT BUTTON -->
-
-                    <button
-                        class="story-next letter-next"
-                        id="letterNext"
-                        data-action="next"
-                    >
-                        NEXT PAGE →
-                    </button>
-
-                </div>
-
-            </div>
-
-        `;
-
-
-        const letterStage = document.getElementById("letterStage");
-
-        const envelope = document.getElementById("envelope");
-
-        const instruction = document.getElementById("letterInstruction");
-
-
-        envelope.addEventListener("click", () => {
-
-            if (letterStage.classList.contains("opened")) {
-                return;
-            }
-
-            letterStage.classList.add("opened");
-
-            instruction.style.opacity = "0";
-
-            setTimeout(() => {
-
-                letterStage.classList.add("letter-visible");
-
-            }, 650);
-
-        });
-
+    #sceneContent .letter-stage {
+        width: 100%;
+        min-height: 480px;
     }
 
-
-    // =====================================
-    // LUXURY RING PROPOSAL
-    // =====================================
-
-    function renderRing() {
-
-        scene.innerHTML = `
-
-            <div class="story-page">
-
-                <div class="story-eyebrow">
-                    ONE LAST QUESTION
-                </div>
-
-                <h1 class="story-heading">
-                    A little <span>surprise</span>
-                </h1>
-
-                <p class="story-description">
-                    I have something special to show you.
-                </p>
-
-
-                <div class="ring-stage" id="ringStage">
-
-
-                    <!-- RING BOX -->
-
-                    <div class="ring-box-base"></div>
-
-                    <div class="ring-box-lid"></div>
-
-
-                    <!-- DIAMOND RING -->
-
-                    <div class="ring">
-
-                        <div class="ring-stone"></div>
-
-                        <div class="ring-band"></div>
-
-                    </div>
-
-
-                    <!-- INSTRUCTION -->
-
-                    <div
-                        class="ring-instruction"
-                        id="ringInstruction"
-                    >
-                        TAP THE RING BOX
-                    </div>
-
-
-                    <!-- PROPOSAL MESSAGE -->
-
-                    <div
-                        class="proposal-reveal hidden-proposal"
-                        id="proposalReveal"
-                    >
-
-                        <h2>Will You Be Mine?</h2>
-
-                        <p>
-                            I would love to make more beautiful memories
-                            with you, Antu.
-                        </p>
-
-                        <button
-                            class="story-next proposal-next"
-                            data-action="next"
-                        >
-                            CONTINUE →
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        `;
-
-
-        const ringStage = document.getElementById("ringStage");
-
-        const proposal = document.getElementById("proposalReveal");
-
-        const instruction = document.getElementById("ringInstruction");
-
-
-        ringStage.addEventListener("click", event => {
-
-            if (event.target.closest("button")) {
-                return;
-            }
-
-            if (ringStage.classList.contains("opened")) {
-                return;
-            }
-
-            ringStage.classList.add("opened");
-
-            instruction.style.opacity = "0";
-
-
-            // Reveal proposal after ring animation
-
-            setTimeout(() => {
-
-                proposal.classList.add("visible");
-
-            }, 1800);
-
-        });
-
+    .letter-stage .envelope {
+        transform: scale(.9);
     }
 
-
-    // =====================================
-    // PAGE RENDER CONTROLLER
-    // =====================================
-
-    function renderPage() {
-
-        const page = pages[currentPage];
-
-        if (!page) return;
-
-
-        if (page.type === "letter") {
-
-            renderLetter();
-
-            return;
-
-        }
-
-
-        if (page.type === "ring") {
-
-            renderRing();
-
-            return;
-
-        }
-
-
-        renderNormalPage(page);
-
+    .letter-stage.opened .envelope {
+        transform: translateY(-30px) scale(.8);
     }
 
+    .big-love-letter {
+        width: 96%;
+        min-height: 400px;
+        padding: 25px 20px;
+    }
 
-    // =====================================
-    // NEXT PAGE NAVIGATION
-    // =====================================
+    .letter-content h2 {
+        font-size: 33px;
+    }
 
-    scene.addEventListener("click", event => {
+    .letter-content p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
 
-        const button = event.target.closest('[data-action="next"]');
+    .letter-top {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
 
-        if (!button) return;
+    .letter-bottom {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
 
-        if (button.disabled) return;
+    .ring-stage {
+        min-height: 420px;
+    }
 
-        button.disabled = true;
+    .proposal-reveal {
+        margin-top: 275px;
+    }
 
+    .story-next {
+        padding: 14px 25px;
+        font-size: 11px;
+    }
+}
 
-        if (currentPage === pages.length - 1) {
+@media (max-width: 380px) {
+    .big-love-letter {
+        padding: 22px 16px;
+    }
 
-            currentPage = 0;
+    .letter-content p {
+        font-size: 11px;
+    }
 
-        } else {
-
-            currentPage++;
-
-        }
-
-
-        setTimeout(() => {
-
-            renderPage();
-
-        }, 250);
-
-    });
-
-
-    // =====================================
-    // START EXPERIENCE
-    // =====================================
-
-    renderPage();
-
-
-    // Avoid unused animation variable warning
-    window.addEventListener("pagehide", () => {
-
-        if (animationFrame) {
-            cancelAnimationFrame(animationFrame);
-        }
-
-    });
-
-});
+    .letter-content h2 {
+        font-size: 29px;
+    }
+}
