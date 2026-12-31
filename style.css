@@ -1,4 +1,13 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --pink: #ff8fc8;
+  --rose: #ed579e;
+  --gold: #f8dba7;
+  --cream: #fff4f8;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -9,14 +18,12 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #100313;
-  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: #130610;
 }
 
 body {
-  background:
-    radial-gradient(ellipse at 50% 45%, #50113f 0%, #260923 42%, #100313 100%);
-  color: white;
+  font-family: 'Manrope', Arial, sans-serif;
+  color: var(--cream);
 }
 
 #particles {
@@ -25,6 +32,7 @@ body {
   width: 100%;
   height: 100%;
   z-index: 1;
+  pointer-events: none;
 }
 
 #sceneContent {
@@ -33,163 +41,217 @@ body {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 30px;
+  padding: 35px 22px;
   overflow: hidden;
-  isolation: isolate;
+  opacity: 1;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  background:
+    radial-gradient(ellipse at 50% 48%, #a52b6940 0%, transparent 48%),
+    radial-gradient(ellipse at 10% 10%, #ed579e20, transparent 40%),
+    radial-gradient(ellipse at 90% 90%, #f8dba715, transparent 40%),
+    linear-gradient(145deg, #210817, #10050f 55%, #270b1c);
+}
+
+#sceneContent::before,
+#sceneContent::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
 }
 
 #sceneContent::before {
-  content: "";
-  position: absolute;
-  width: min(75vw, 750px);
+  width: min(78vw, 850px);
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #ff42b522, #ff149300 70%);
-  filter: blur(35px);
-  z-index: -1;
-  animation: aura 5s ease-in-out infinite alternate;
+  border: 1px solid #ffb7d51c;
+  box-shadow:
+    0 0 70px #f45b9c15,
+    inset 0 0 80px #f45b9c10;
+  animation: orbit 25s linear infinite;
+}
+
+#sceneContent::after {
+  width: min(58vw, 620px);
+  aspect-ratio: 1;
+  border: 1px solid #f8dba71c;
+  animation: orbit 32s linear infinite reverse;
 }
 
 .scene-label {
-  color: #ffd4ed;
-  font-size: clamp(13px, 2vw, 21px);
-  font-weight: 800;
-  letter-spacing: 6px;
-  text-shadow: 0 0 15px #ff55b9;
+  position: relative;
+  z-index: 3;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(11px, 1.5vw, 16px);
+  font-weight: 700;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 0 18px #f8dba780;
   margin-bottom: 22px;
-  animation: labelReveal 1.2s ease both;
+  animation: fadeUp 1.2s ease both;
 }
 
 .scene-title {
-  font-size: clamp(58px, 12vw, 150px);
-  line-height: 1.12;
-  font-weight: 900;
+  position: relative;
+  z-index: 3;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(76px, 14vw, 175px);
+  font-weight: 600;
+  line-height: .95;
   letter-spacing: 2px;
-  color: #fff5fb;
+  color: #fff0f6;
   text-shadow:
-    0 0 8px #fff,
-    0 0 25px #ff45ad,
-    0 0 65px #ff168e,
-    0 0 110px #ff168e;
-  animation: titleReveal 1.5s cubic-bezier(.2,.8,.2,1) both;
+    0 2px 2px #7c2449,
+    0 0 18px #ff8fc866,
+    0 0 55px #ed579e55;
+  animation: titleIn 1.8s cubic-bezier(.16,1,.3,1) both;
 }
 
 .scene-message {
-  max-width: 850px;
-  margin-top: 28px;
-  font-size: clamp(19px, 3vw, 29px);
-  line-height: 1.7;
-  font-weight: 600;
-  color: #ffe8f5;
-  text-shadow: 0 2px 12px #000, 0 0 15px #ff4cae88;
-  animation: messageReveal 1.8s ease both;
+  position: relative;
+  z-index: 3;
+  max-width: 760px;
+  margin-top: 30px;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(15px, 2.1vw, 23px);
+  font-weight: 500;
+  line-height: 1.9;
+  letter-spacing: .3px;
+  color: #ffe5ef;
+  text-shadow: 0 2px 12px #000;
+  animation: fadeUp 2s ease both;
 }
 
 .heart {
-  color: #ff4fae;
+  position: relative;
+  z-index: 3;
+  margin-top: 30px;
   font-size: 75px;
-  margin-top: 25px;
-  filter: drop-shadow(0 0 15px #ff168e);
-  animation: heartBeat 1.4s ease-in-out infinite;
+  color: #ff8fc8;
+  filter: drop-shadow(0 0 12px #ff4d9e) drop-shadow(0 0 35px #ff4d9e);
+  animation: heartbeat 1.5s ease-in-out infinite;
 }
+
+/* Proposal ring */
 
 .proposal-ring {
   position: relative;
-  width: 160px;
-  height: 160px;
-  margin: 20px auto 35px;
-  animation: ringFloat 3s ease-in-out infinite;
+  z-index: 3;
+  width: clamp(130px, 19vw, 190px);
+  height: clamp(130px, 19vw, 190px);
+  margin: 12px auto 35px;
+  animation: ringHover 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 28px #ff80bd70);
 }
 
 .ring-circle {
   position: absolute;
-  inset: 25px;
-  border: 8px solid #ffd4ee;
+  inset: 30px;
+  border: 9px solid transparent;
   border-radius: 50%;
+  background:
+    linear-gradient(#240c1b, #240c1b) padding-box,
+    linear-gradient(135deg, #fff7df, #d9a65f, #fff0c4, #b8793d) border-box;
   box-shadow:
-    0 0 15px #ff72c4,
-    0 0 35px #ff36a9,
-    inset 0 0 20px #ff36a9;
+    0 0 15px #ffd9ed70,
+    inset 0 0 20px #ff9acb30;
 }
 
 .ring-diamond {
   position: absolute;
-  top: 0;
   left: 50%;
-  width: 38px;
-  height: 38px;
+  top: 0;
+  width: 43px;
+  height: 43px;
   transform: translateX(-50%) rotate(45deg);
-  background: linear-gradient(135deg, #fff, #ffb9e2 50%, #ff4eae);
   border: 2px solid white;
-  box-shadow: 0 0 20px white, 0 0 45px #ff36a9;
-  animation: diamondGlow 1.5s infinite alternate;
+  background: linear-gradient(135deg, #fff, #f8c9e2 45%, #b9e7ff);
+  box-shadow:
+    0 0 12px white,
+    0 0 30px #ff9acb,
+    0 0 55px #ff9acb;
+  animation: diamondShine 2s ease-in-out infinite alternate;
 }
 
 .proposal-question {
-  font-size: clamp(42px, 8vw, 100px);
-  font-weight: 900;
-  color: #fff;
-  text-shadow: 0 0 15px #ff4eae, 0 0 55px #ff168e;
-  animation: titleReveal 1.5s ease both;
+  position: relative;
+  z-index: 3;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(48px, 9vw, 110px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #fff0f6;
+  text-shadow: 0 0 20px #ff8fc8, 0 0 55px #ed579e70;
+  animation: titleIn 1.6s ease both;
 }
 
 .proposal-subtitle {
+  position: relative;
+  z-index: 3;
   margin-top: 22px;
-  color: #ffd7ed;
-  font-size: clamp(13px, 2vw, 20px);
-  font-weight: 800;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(10px, 1.5vw, 15px);
+  font-weight: 700;
   letter-spacing: 4px;
-  text-shadow: 0 0 15px #ff4eae;
+  line-height: 1.8;
+  color: var(--gold);
 }
 
-@keyframes aura {
-  from { transform: scale(.85); opacity: .55; }
-  to { transform: scale(1.2); opacity: 1; }
+/* Existing petal support */
+
+.petal {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  color: #ff9fc9;
+  filter: drop-shadow(0 0 8px #ff4f9e);
 }
 
-@keyframes labelReveal {
-  from { opacity: 0; transform: translateY(-25px); }
+/* Animations */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes titleReveal {
+@keyframes titleIn {
   from {
     opacity: 0;
-    transform: scale(.65) translateY(35px);
+    transform: translateY(35px) scale(.88);
     filter: blur(12px);
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translateY(0) scale(1);
     filter: blur(0);
   }
 }
 
-@keyframes messageReveal {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes heartBeat {
+@keyframes heartbeat {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.22); }
+  50% { transform: scale(1.18); }
 }
 
-@keyframes ringFloat {
-  0%, 100% { transform: translateY(0) rotate(-5deg); }
-  50% { transform: translateY(-18px) rotate(5deg); }
+@keyframes orbit {
+  from { transform: rotate(0deg) scale(.96); }
+  to { transform: rotate(360deg) scale(.96); }
 }
 
-@keyframes diamondGlow {
+@keyframes ringHover {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-16px) rotate(4deg); }
+}
+
+@keyframes diamondShine {
   from { filter: brightness(1); }
   to { filter: brightness(1.8); }
 }
 
 @media (max-width: 600px) {
-  #sceneContent { padding: 20px; }
   .scene-label { letter-spacing: 3px; }
-  .scene-message { line-height: 1.5; }
+  .scene-message { line-height: 1.7; }
+  .proposal-subtitle { letter-spacing: 2px; }
 }
