@@ -441,3 +441,39 @@ body::after {
         opacity: 1;
     }
 }
+/* FIX: LETTER NEXT PAGE BUTTON */
+#sceneContent .letter-stage .letter-next {
+    display: inline-flex !important;
+    position: relative !important;
+    z-index: 9999 !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(15px);
+    margin: 25px auto 35px;
+    padding: 15px 32px;
+    border: 1px solid #d6a64f;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #d94f85, #f08bb0);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+#sceneContent .letter-stage.letter-visible .letter-next {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0);
+}
+
+#sceneContent .letter-stage {
+    overflow: visible !important;
+}
+
+#sceneContent .letter-page {
+    overflow: visible !important;
+}
