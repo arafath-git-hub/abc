@@ -712,3 +712,53 @@ body::after {
         font-size: 29px;
     }
 }
+/* LETTER SCROLL FIX */
+.letter-page {
+    min-height: 100vh;
+    overflow-y: auto;
+    padding-bottom: 60px;
+}
+
+.letter-stage {
+    height: auto;
+    min-height: 500px;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 30px 15px 60px;
+}
+
+.big-love-letter {
+    position: relative;
+    width: min(92%, 650px);
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    margin: 25px auto;
+}
+
+.letter-content {
+    max-height: none;
+    overflow: visible;
+}
+
+.letter-next {
+    position: relative;
+    margin: 25px auto;
+}
+
+@media (max-width: 600px) {
+    .letter-page {
+        padding: 25px 12px 50px;
+    }
+
+    .letter-stage {
+        padding: 20px 8px 45px;
+    }
+
+    .big-love-letter {
+        width: 100%;
+    }
+}
