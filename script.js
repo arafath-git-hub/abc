@@ -1,126 +1,119 @@
 
 const canvas = document.getElementById("particles");
 const ctx = canvas.getContext("2d");
+const scene = document.getElementById("sceneContent");
 
-let stars = [];
-let petals = [];
+let width, height;
 let hearts = [];
+let petals = [];
+let stars = [];
 let fireworks = [];
+let currentScene = 0;
 let frame = 0;
 
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
 }
 
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
+resize();
+window.addEventListener("resize", resize);
 
-// STARS
+const scenes = [
+    {
+        label: "A SPECIAL SURPRISE FOR",
+        title: "ANTU",
+        message: "You make my world beautiful.",
+        duration: 7000
+    },
+    {
+        label: "SOMEONE VERY SPECIAL",
+        title: "It's You",
+        message: "Among billions of people, you became someone special to me.",
+        duration: 9000
+    },
+    {
+        label: "A BRAND NEW BEGINNING",
+        title: "2027",
+        message: "May this year bring you endless happiness, beautiful moments and countless reasons to smile.",
+        duration: 10000
+    },
+    {
+        label: "A MESSAGE FROM MY HEART",
+        title: "Dear Antu",
+        message: "I may not always find the perfect words, but I hope you always know how special you are.",
+        duration: 12000
+    },
+    {
+        label: "YOU ARE MY SPECIAL PERSON",
+        title: "Beautiful Soul",
+        message: "Your smile, your presence and the little things about you make life feel more beautiful.",
+        duration: 10000
+    },
+    {
+        label: "THERE IS SOMETHING I WANT TO ASK",
+        title: "Antu...",
+        message: "Can I make a little promise with you?",
+        duration: 9000
+    },
+    {
+        label: "ONE QUESTION. ONE HEART.",
+        title: "Will You Be Mine?",
+        message: "I would love to make more beautiful memories with you. ❤️",
+        duration: 15000
+    }
+];
+
+// Create stars
 for (let i = 0; i < 120; i++) {
     stars.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
+        x: Math.random() * width,
+        y: Math.random() * height,
         size: Math.random() * 2 + 0.5,
         alpha: Math.random()
     });
 }
 
-// PETALS
-function createPetal() {
-    return {
-        x: Math.random() * canvas.width,
-        y: -30,
-        size: Math.random() * 12 + 8,
-        speed: Math.random() * 1.5 + 0.8,
-        rotation: Math.random() * 360,
-        rotationSpeed: Math.random() * 3 - 1.5,
-        drift: Math.random() * 1.5 - 0.75
-    };
-}
-
-for (let i = 0; i < 30; i++) {
-    const p = createPetal();
-    p.y = Math.random() * canvas.height;
-    petals.push(p);
-}
-
-// HEARTS
+// Create heart
 function createHeart() {
     return {
-        x: Math.random() * canvas.width,
-        y: canvas.height + 30,
-        size: Math.random() * 15 + 12,
+        x: Math.random() * width,
+        y: height + 30,
+        size: Math.random() * 20 + 12,
         speed: Math.random() * 1.2 + 0.5,
-        rotation: Math.random() * 40 - 20,
         drift: Math.random() * 1.5 - 0.75,
+        rotation: Math.random() * 30 - 15,
         opacity: Math.random() * 0.5 + 0.4
     };
 }
 
-for (let i = 0; i < 18; i++) {
+// Create petal
+function createPetal() {
+    return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 12 + 8,
+        speed: Math.random() * 1.5 + 0.5,
+        rotation: Math.random() * 360
+    };
+}
+
+for (let i = 0; i < 25; i++) {
     hearts.push(createHeart());
+    petals.push(createPetal());
 }
 
-// FIREWORK COLORS
-const colors = [
-    "#ff5ca8",
-    "#ffb6d5",
-    "#ffffff",
-    "#ffd166",
-    "#ff79c6",
-    "#dba6ff"
-];
-
-// CREATE FIREWORK
-function createFirework() {
-    const x = Math.random() * canvas.width * 0.8
-        + canvas.width * 0.1;
-
-    const y = Math.random() * canvas.height * 0.45
-        + canvas.height * 0.08;
-
-    const color = colors[
-        Math.floor(Math.random() * colors.length)
-    ];
-
-    const particles = [];
-
-    for (let i = 0; i < 90; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 5 + 1.5;
-
-        particles.push({
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            radius: Math.random() * 2.5 + 1
-        });
-    }
-
-    fireworks.push({
-        particles,
-        color
-    });
-}
-
-// DRAW HEART
+// Draw heart
 function drawHeart(h) {
     ctx.save();
     ctx.translate(h.x, h.y);
     ctx.rotate(h.rotation * Math.PI / 180);
     ctx.scale(h.size / 25, h.size / 25);
-
     ctx.globalAlpha = h.opacity;
 
-    const gradient = ctx.createLinearGradient(
-        -20, -20, 20, 25
-    );
-
+    const gradient = ctx.createLinearGradient(-20, -20, 20, 25);
     gradient.addColorStop(0, "#fff0f7");
-    gradient.addColorStop(0.4, "#ff8fbd");
+    gradient.addColorStop(0.5, "#ff8fbd");
     gradient.addColorStop(1, "#a90050");
 
     ctx.fillStyle = gradient;
@@ -136,20 +129,13 @@ function drawHeart(h) {
     ctx.restore();
 }
 
-// DRAW PETAL
+// Draw petal
 function drawPetal(p) {
     ctx.save();
-
     ctx.translate(p.x, p.y);
     ctx.rotate(p.rotation * Math.PI / 180);
 
-    const gradient = ctx.createLinearGradient(-10, -10, 10, 10);
-
-    gradient.addColorStop(0, "#ffe2ef");
-    gradient.addColorStop(0.5, "#ff78ad");
-    gradient.addColorStop(1, "#bd245d");
-
-    ctx.fillStyle = gradient;
+    ctx.fillStyle = "#ff8fbd";
     ctx.shadowBlur = 12;
     ctx.shadowColor = "#ff4d91";
 
@@ -160,38 +146,52 @@ function drawPetal(p) {
     ctx.restore();
 }
 
-// FIREWORK ANIMATION
+// Fireworks
+function createFirework() {
+    const x = Math.random() * width;
+    const y = Math.random() * height * 0.45;
+    const color = ["#ff72b6", "#ffffff", "#ffd166", "#ffb6d5"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    const particles = [];
+
+    for (let i = 0; i < 65; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 1;
+
+        particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1
+        });
+    }
+
+    fireworks.push({ particles, color });
+}
+
 function drawFireworks() {
-    fireworks.forEach((firework, index) => {
-        firework.particles.forEach(p => {
+    fireworks.forEach((f, index) => {
+        f.particles.forEach(p => {
             p.x += p.vx;
             p.y += p.vy;
-
-            p.vy += 0.035;
-            p.vx *= 0.992;
-            p.vy *= 0.992;
-            p.alpha -= 0.009;
+            p.vy += 0.025;
+            p.alpha -= 0.012;
 
             if (p.alpha > 0) {
                 ctx.globalAlpha = p.alpha;
-                ctx.fillStyle = firework.color;
-                ctx.shadowBlur = 15;
-                ctx.shadowColor = firework.color;
+                ctx.fillStyle = f.color;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = f.color;
 
                 ctx.beginPath();
-                ctx.arc(
-                    p.x,
-                    p.y,
-                    p.radius,
-                    0,
-                    Math.PI * 2
-                );
-
+                ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
                 ctx.fill();
             }
         });
 
-        if (firework.particles.every(p => p.alpha <= 0)) {
+        if (f.particles.every(p => p.alpha <= 0)) {
             fireworks.splice(index, 1);
         }
     });
@@ -199,50 +199,56 @@ function drawFireworks() {
     ctx.globalAlpha = 1;
 }
 
-// NEW YEAR TITLE
-const title = document.createElement("div");
+// Change scene
+function showScene(index) {
+    currentScene = index;
+    const data = scenes[index];
 
-title.innerHTML = "HAPPY NEW YEAR 2027";
+    scene.classList.remove("show");
+    scene.classList.add("hide");
 
-Object.assign(title.style, {
-    position: "fixed",
-    top: "12%",
-    left: "0",
-    width: "100%",
-    textAlign: "center",
-    fontFamily: "Georgia, serif",
-    fontSize: "clamp(20px, 4vw, 48px)",
-    letterSpacing: "5px",
-    color: "#ffe3f0",
-    textShadow: "0 0 15px #ff5ca8, 0 0 35px #ff2784",
-    opacity: "0",
-    transition: "opacity 2s ease",
-    zIndex: "5",
-    pointerEvents: "none"
-});
+    setTimeout(() => {
+        scene.innerHTML = `
+            <div class="scene-label">${data.label}</div>
+            <div class="scene-title">${data.title}</div>
+            <div class="scene-message">${data.message}</div>
+        `;
 
-document.body.appendChild(title);
+        scene.classList.remove("hide");
+        scene.classList.add("show");
 
-setTimeout(() => {
-    title.style.opacity = "1";
-}, 3000);
+        if (index === 2) {
+            for (let i = 0; i < 4; i++) {
+                setTimeout(createFirework, i * 500);
+            }
+        }
 
-// MAIN ANIMATION
+        if (index === 6) {
+            for (let i = 0; i < 6; i++) {
+                setTimeout(createFirework, i * 400);
+            }
+        }
+
+        if (index < scenes.length - 1) {
+            setTimeout(() => {
+                showScene(index + 1);
+            }, data.duration);
+        }
+    }, 1200);
+}
+
+// Main animation
 function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
     frame++;
 
-    // STARS
+    ctx.clearRect(0, 0, width, height);
+
     stars.forEach(s => {
-        s.alpha += (Math.random() - 0.5) * 0.04;
+        s.alpha += (Math.random() - 0.5) * 0.03;
         s.alpha = Math.max(0.2, Math.min(1, s.alpha));
 
         ctx.globalAlpha = s.alpha;
-        ctx.fillStyle = "#ffe0f0";
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = "#ff91c4";
-
+        ctx.fillStyle = "#ffe4f1";
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
         ctx.fill();
@@ -250,34 +256,27 @@ function animate() {
 
     ctx.globalAlpha = 1;
 
-    // PETALS
-    petals.forEach((p, i) => {
-        p.y += p.speed;
-        p.x += p.drift + Math.sin(p.y * 0.015) * 0.5;
-        p.rotation += p.rotationSpeed;
-
-        drawPetal(p);
-
-        if (p.y > canvas.height + 40) {
-            petals[i] = createPetal();
-        }
-    });
-
-    // FLOATING HEARTS
     hearts.forEach((h, i) => {
         h.y -= h.speed;
-        h.x += h.drift + Math.sin(h.y * 0.02) * 0.6;
+        h.x += h.drift;
         h.rotation += 0.3;
 
         drawHeart(h);
 
-        if (h.y < -50) {
-            hearts[i] = createHeart();
-        }
+        if (h.y < -50) hearts[i] = createHeart();
     });
 
-    // FIREWORKS EVERY 55 FRAMES
-    if (frame % 55 === 0) {
+    petals.forEach((p, i) => {
+        p.y += p.speed;
+        p.x += Math.sin(p.y * 0.015) * 0.5;
+        p.rotation += 2;
+
+        drawPetal(p);
+
+        if (p.y > height + 30) petals[i] = createPetal();
+    });
+
+    if (frame % 65 === 0) {
         createFirework();
     }
 
@@ -287,3 +286,6 @@ function animate() {
 }
 
 animate();
+
+// Start story
+setTimeout(() => showScene(0), 1000);
