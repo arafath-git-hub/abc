@@ -2,87 +2,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>For Antu | A New Year Love Story</title>
+    <title>For Antu | A New Year Love Story</title>
 
-<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 
-<style>
-#sceneContent {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 25px;
-    opacity: 1;
-    transition: opacity 1.2s ease;
-}
+    <style>
+        html {
+            min-height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
 
-.scene-label {
-    font: 12px Arial, sans-serif;
-    letter-spacing: 8px;
-    color: #ffc5dc;
-    margin-bottom: 25px;
-}
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
 
-.scene-title {
-    font-size: clamp(40px, 9vw, 100px);
-    font-weight: normal;
-    color: #ffe4ef;
-    text-shadow: 0 0 30px #ff55a0;
-    letter-spacing: 4px;
-}
+        #sceneContent {
+            position: relative;
+            inset: auto;
+            z-index: 10;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 25px;
+            opacity: 1;
+            transition: opacity 1.2s ease;
+        }
 
-.scene-message {
-    font: 16px/2 Arial, sans-serif;
-    color: #ffd1e3;
-    max-width: 650px;
-    margin-top: 25px;
-    letter-spacing: 1px;
-}
+        .scene-label {
+            font: 12px Arial, sans-serif;
+            letter-spacing: 8px;
+            color: #ffc5dc;
+            margin-bottom: 25px;
+        }
 
-#sceneContent.hide {
-    opacity: 0;
-}
+        .scene-title {
+            font-size: clamp(40px, 9vw, 100px);
+            font-weight: normal;
+            color: #ffe4ef;
+            text-shadow: 0 0 30px #ff55a0;
+            letter-spacing: 4px;
+        }
 
-#sceneContent.show {
-    animation: sceneReveal 1.8s ease both;
-}
+        .scene-message {
+            font: 16px/2 Arial, sans-serif;
+            color: #ffd1e3;
+            max-width: 650px;
+            margin-top: 25px;
+            letter-spacing: 1px;
+        }
 
-@keyframes sceneReveal {
-    from {
-        opacity: 0;
-        transform: translateY(30px) scale(.96);
-        filter: blur(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-    }
-}
-</style>
+        #sceneContent.hide {
+            opacity: 0;
+        }
+
+        #sceneContent.show {
+            animation: sceneReveal 1.8s ease both;
+        }
+
+        @keyframes sceneReveal {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(.96);
+                filter: blur(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        /* Letter page scrolling */
+        #sceneContent:has(.letter-page) {
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            height: auto;
+            overflow: visible;
+        }
+
+        #sceneContent .letter-page {
+            flex-shrink: 0;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        #sceneContent .letter-stage {
+            flex-shrink: 0;
+        }
+
+        #sceneContent .big-love-letter {
+            flex-shrink: 0;
+        }
+    </style>
 </head>
 
 <body>
 
-<canvas id="particles"></canvas>
+    <canvas id="particles"></canvas>
 
-<div id="sceneContent" class="show">
-    <div class="scene-label">A SPECIAL SURPRISE FOR</div>
-    <div class="scene-title">ANTU</div>
-    <div class="scene-message">
-        You make my world beautiful.
+    <div id="sceneContent" class="show">
+        <div class="scene-label">A SPECIAL SURPRISE FOR</div>
+
+        <div class="scene-title">ANTU</div>
+
+        <div class="scene-message">
+            You make my world beautiful.
+        </div>
     </div>
-</div>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
