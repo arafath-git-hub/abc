@@ -1,207 +1,38 @@
-
-/* ==========================================
-   LETTER PAGE — COMPLETE LAYOUT REPAIR
-   Keeps the original Love Loaded theme
-========================================== */
-
-/* Main letter page */
-#sceneContent .letter-page {
-    width: 100%;
-    min-height: 100vh;
-    padding: 35px 20px 55px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    overflow: visible !important;
-}
-
-/* Letter heading spacing */
-#sceneContent .letter-page h1 {
-    margin: 20px auto 25px;
-    position: relative;
-    z-index: 2;
-}
-
-/* Main stage */
-#sceneContent .letter-stage {
-    position: relative !important;
-    width: min(650px, 94vw) !important;
-    min-height: 540px;
-    height: auto !important;
-    margin: 15px auto 30px !important;
-    padding: 20px 0 30px;
-    box-sizing: border-box;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-
-    overflow: visible !important;
-}
-
-/* Envelope before opening */
-#sceneContent .letter-stage .envelope {
-    position: relative;
-    z-index: 5;
-    margin: 35px auto 15px;
-}
-
-/* Hide envelope after opening */
-#sceneContent .letter-stage.opened .envelope {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    transform: translateY(-25px) scale(.85) !important;
-    transition: all .6s ease;
-}
-
-/* Hide envelope instruction after opening */
-#sceneContent .letter-stage.opened .envelope-instruction,
-#sceneContent .letter-stage.opened .letter-instruction,
-#sceneContent .letter-stage.opened .envelope-label {
-    opacity: 0 !important;
-    visibility: hidden !important;
-}
-
-/* Actual letter paper */
-#sceneContent .letter-stage .big-love-letter {
-    position: relative !important;
-    inset: auto !important;
-
-    width: min(560px, 92vw) !important;
-    max-width: 100% !important;
-    min-height: 440px;
-    height: auto !important;
-
-    margin: 20px auto !important;
-    padding: 42px 48px !important;
-
-    box-sizing: border-box;
-    border-radius: 12px;
-
-    background: linear-gradient(
-        145deg,
-        #fffaf4,
-        #fff0f3
-    );
-
-    color: #865064;
-
-    box-shadow:
-        0 15px 45px rgba(130, 55, 85, .15),
-        inset 0 0 0 1px rgba(214, 166, 79, .35);
-
-    text-align: left;
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(25px) scale(.96);
-
-    transition:
-        opacity .8s ease,
-        transform .8s ease,
-        visibility .8s ease;
-
-    overflow-y: auto;
-}
-
-/* Show letter */
-#sceneContent .letter-stage.letter-visible .big-love-letter {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: translateY(0) scale(1) !important;
-}
-
-/* Letter title */
-#sceneContent .big-love-letter h1,
-#sceneContent .big-love-letter h2 {
-    text-align: center;
-    color: #a53d69;
-    margin: 0 0 22px;
-    line-height: 1.25;
-}
-
-/* Letter paragraphs */
-#sceneContent .big-love-letter p {
-    font-size: 15px;
-    line-height: 1.85;
-    margin: 0 0 16px;
-    text-align: left;
-}
-
-/* Letter signature */
-#sceneContent .big-love-letter p:last-child {
-    margin-top: 22px;
-}
-
-/* Next button */
+```css
+/* FIX: LETTER NEXT PAGE BUTTON */
 #sceneContent .letter-stage .letter-next {
     display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-
     position: relative !important;
-    z-index: 99999 !important;
-
-    margin: 20px auto 10px;
-    padding: 15px 34px;
-
-    border: 1px solid #d6a64f;
-    border-radius: 50px;
-
-    background: linear-gradient(
-        135deg,
-        #d94f85,
-        #f08bb0
-    );
-
-    color: white;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-
-    cursor: pointer;
-
+    z-index: 9999 !important;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-
     transform: translateY(15px);
-    transition: all .5s ease;
+    margin: 25px auto 35px;
+    padding: 15px 32px;
+    border: 1px solid #d6a64f;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #d94f85, #f08bb0);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.5s ease;
 }
 
-/* Reveal next button */
 #sceneContent .letter-stage.letter-visible .letter-next {
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
-    transform: translateY(0) !important;
+    transform: translateY(0);
 }
 
-/* Mobile layout */
-@media (max-width: 600px) {
-    #sceneContent .letter-page {
-        padding: 20px 12px 40px;
-    }
-
-    #sceneContent .letter-stage {
-        width: 100% !important;
-        min-height: 450px;
-        padding: 10px 0 25px;
-    }
-
-    #sceneContent .letter-stage .big-love-letter {
-        width: 94% !important;
-        min-height: 400px;
-        padding: 30px 23px !important;
-        max-height: 70vh;
-    }
-
-    #sceneContent .big-love-letter p {
-        font-size: 14px;
-        line-height: 1.75;
-    }
+#sceneContent .letter-stage {
+    overflow: visible !important;
 }
+
+#sceneContent .letter-page {
+    overflow: visible !important;
+}
+```
